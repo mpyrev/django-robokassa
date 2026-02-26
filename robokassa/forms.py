@@ -1,5 +1,4 @@
 # coding: utf-8
-from __future__ import unicode_literals
 import json
 
 from hashlib import md5
@@ -134,7 +133,7 @@ class RobokassaForm(BaseRobokassaForm):
         hash_string_array.append(PASSWORD1)
 
         for key in EXTRA_PARAMS:
-            hash_string_array.append(f"shp{key}={_val(key)}")
+            hash_string_array.append(f"shp{key}={_val('shp' + key)}")
 
         return ':'.join(hash_string_array)
 
@@ -233,7 +232,7 @@ class RobokassaRecurringForm(BaseRobokassaForm):
         hash_string_array.append(PASSWORD1)
 
         for key in EXTRA_PARAMS:
-            hash_string_array.append(f"shp{key}={_val(key)}")
+            hash_string_array.append(f"shp{key}={_val('shp' + key)}")
 
         return ':'.join(hash_string_array)
 
@@ -261,7 +260,7 @@ class ResultURLForm(BaseRobokassaForm):
         hash_string_array.append(PASSWORD2)
 
         for key in EXTRA_PARAMS:
-            hash_string_array.append(f"shp{key}={_val(key)}")
+            hash_string_array.append(f"shp{key}={_val('shp' + key)}")
 
         return ':'.join(hash_string_array)
 
@@ -278,7 +277,7 @@ class _RedirectPageForm(ResultURLForm):
         hash_string_array.append(PASSWORD1)
 
         for key in EXTRA_PARAMS:
-            hash_string_array.append(f"shp{key}={_val(key)}")
+            hash_string_array.append(f"shp{key}={_val('shp' + key)}")
 
         return ':'.join(hash_string_array)
 
